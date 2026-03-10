@@ -1,5 +1,6 @@
 import os
 from aiogram import Bot, Dispatcher
+import asyncio
 
 TOKEN = os.getenv("TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID"))
@@ -7,7 +8,14 @@ ADMIN_ID = int(os.getenv("ADMIN_ID"))
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
-PRICE = 4  # стоимость одной выполненной задачи
+@dp.message(commands=["start"])
+async def start(message):
+    await message.answer("Бот работает ✅")
+
+async def main():
+    await dp.start_polling(bot)
+
+asyncio.run(main())PRICE = 4  # стоимость одной выполненной задачи
 
 # Очередь задач и балансы пользователей
 tasks = []
